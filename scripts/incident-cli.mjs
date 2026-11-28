@@ -120,7 +120,7 @@ function handleCreate(flags) {
   const newIncident = {
     id,
     title,
-    date: `Today (${getTodayString()})`,
+    date: getTodayString(),
     severity,
     serviceId,
     serviceName,

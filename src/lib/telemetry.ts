@@ -57,6 +57,11 @@ const SERVICE_ORDER = ["sso", "malas", "pore", "gateway"];
 // on the grid, so it's left out of the bar graph but still shows in the
 // incident history list below.
 function parseIncidentDayOffset(date: string): number | null {
+  const stamped = date.match(/^today\s*\((.+)\)$/i);
+  const absolute = Date.parse(stamped ? stamped[1] : date);
+  if (!Number.isNaN(absolute)) {
+    return Math.round((new Date().setHours(0, 0, 0, 0) - new Date(absolute).setHours(0, 0, 0, 0)) / 86_400_000);
+  }
   if (/^today/i.test(date)) return 0;
   const match = date.match(/^(\d+)\s+days?\s+ago$/i);
   return match ? Number(match[1]) : null;

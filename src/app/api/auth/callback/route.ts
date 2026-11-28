@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   if (!tokenRes.ok) {
     const detail = await tokenRes.text();
     console.error("[auth/callback] token exchange failed", tokenRes.status, detail);
-    return NextResponse.json({ error: "token_exchange_failed", detail }, { status: 502 });
+    return NextResponse.json({ error: "token_exchange_failed" }, { status: 502 });
   }
 
   const { access_token } = await tokenRes.json();

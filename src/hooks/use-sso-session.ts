@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, useCallback } from "react";
-import { buildSsoLoginUrl } from "@/lib/services";
+import { buildSsoLoginUrl, ssoConfig } from "@/lib/services";
 
 export interface UserSession {
   name: string;
@@ -60,6 +60,10 @@ export function useSsoSession() {
     } catch {
       // ignore
     }
+    // Also end the SSO session, otherwise the next sign-in passes silently.
+    const url = new URL("/logout", ssoConfig.authorizeUrl);
+    url.searchParams.set("redirect_uri", `${window.location.origin}/`);
+    window.location.href = url.toString();
   }, []);
 
   return {
