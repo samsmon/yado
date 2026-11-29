@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "inc-20261129-fixes",
+    "title": "Sign-in, mail settings and security fixes",
+    "date": "Nov 29, 2026",
+    "severity": "maintenance",
+    "serviceId": "sso",
+    "serviceName": "SSO Identity Provider",
+    "duration": "0m",
+    "updates": [
+      {
+        "timestamp": "02:22 UTC",
+        "status": "Completed",
+        "message": "Fixed false 'too many requests' errors on mail test and verification resend, and a sign-in form that looked failed while redirecting. Hardened sessions and sign-out, and updated dependencies on SSO, Malas and the portal. Outgoing email still awaits a new provider key."
+      }
+    ]
+  },
+  {
+    "id": "inc-20261129-storage",
+    "title": "SSO and Malas unavailable during a deployment",
+    "date": "Nov 29, 2026",
+    "severity": "major",
+    "serviceId": "sso",
+    "serviceName": "SSO Identity Provider",
+    "duration": "8m",
+    "updates": [
+      {
+        "timestamp": "18:15 UTC (Nov 28)",
+        "status": "Resolved",
+        "message": "Server storage filled up during a build. Space was reclaimed and the host restarted; services recovered."
+      }
+    ]
+  },
+  {
+    "id": "inc-20261129-storage-malas",
+    "title": "Malas unavailable during the same storage incident",
+    "date": "Nov 29, 2026",
+    "severity": "major",
+    "serviceId": "malas",
+    "serviceName": "Malas Library & Reader",
+    "duration": "8m",
+    "updates": [
+      {
+        "timestamp": "18:15 UTC (Nov 28)",
+        "status": "Resolved",
+        "message": "Recovered together with SSO after storage was reclaimed."
+      }
+    ]
+  }
+]
